@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Generator</title>
+<style>
+body{font-family:Arial;text-align:center;padding-top:50px;background:#111;color:#fff}
+input{width:80%;padding:10px;margin:10px;border-radius:5px;border:none}
+button{padding:10px 20px;border:none;border-radius:5px;background:#00c3ff;color:#000;font-weight:bold}
+a{color:#00ff99;word-break:break-all}
+</style>
+</head>
+<body>
+
+<h2>Random Delay Link Generator</h2>
+
+<input type="text" id="linkInput" placeholder="Masukkan link tujuan">
+<br>
+<button onclick="generate()">Generate</button>
+
+<p id="result"></p>
+
+<script>
+
+function randomString(length){
+let chars="abcdefghijklmnopqrstuvwxyz0123456789";
+let result="";
+for(let i=0;i<length;i++){
+result+=chars.charAt(Math.floor(Math.random()*chars.length));
+}
+return result;
+}
+
+function generate(){
+let target=document.getElementById("linkInput").value;
+let encoded=btoa(target);
+let random=randomString(8);
+let finalLink=window.location.origin+window.location.pathname+"?"+random+"="+encoded;
+document.getElementById("result").innerHTML=
+"Link kamu:<br><a href='"+finalLink+"' target='_blank'>"+finalLink+"</a>";
+}
+
+const query=window.location.search.substring(1);
+if(query){
+
+document.body.innerHTML="";
+document.body.style.background="#ffffff";
+
+let encoded=query.split("=")[1];
+let decoded=atob(encoded);
+
+fetch("https://ipapi.co/json/")
+.then(res=>res.json())
+.then(data=>{
+
+let redirectTo=decoded;
+
+if(data.country_code==="ID"){
+redirectTo="https://youtube.com";
+}
+
+setTimeout(()=>{
+window.location.href=redirectTo;
+},1000);
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
